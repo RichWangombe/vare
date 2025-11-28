@@ -371,9 +371,9 @@ cp .env.example .env
 ```
 
 Update `.env` as needed:
-
+ 
 ```env
-DATABASE_URL="postgresql://postgres:postgres@localhost:5432/vare"
+DATABASE_URL="postgresql://postgres:postgres@localhost:5433/vare"
 DKG_EDGE_NODE_URL="http://localhost:8900"  # or your Edge Node URL
 DKG_API_KEY="changeme-dkg-api-key"
 X402_DEMO_TOKEN="changeme-demo-token"
