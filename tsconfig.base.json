@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "paths": {
+      "@vare/core": ["packages/core/src/index.ts"],
+      "@vare/core/*": ["packages/core/src/*"],
+      "@vare/dkg-client": ["packages/dkg-client/src/index.ts"],
+      "@vare/dkg-client/*": ["packages/dkg-client/src/*"],
+      "@vare/x402-client": ["packages/x402-client/src/index.ts"],
+      "@vare/x402-client/*": ["packages/x402-client/src/*"]
+    }
+  }
+}

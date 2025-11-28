@@ -1,0 +1,31 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: vare
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  web:
+    build: .
+    depends_on:
+      - postgres
+    environment:
+      DATABASE_URL: "postgresql://postgres:postgres@postgres:5432/vare"
+      DKG_EDGE_NODE_URL: "http://host.docker.internal:8900"
+      DKG_API_KEY: "changeme-dkg-api-key"
+      X402_DEMO_TOKEN: "changeme-demo-token"
+      NODE_ENV: "production"
+    ports:
+      - "3000:3000"
+    command: ["pnpm", "--filter", "web", "start"]
+
+volumes:
+  postgres_data:

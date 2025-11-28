@@ -1,0 +1,11 @@
+node_modules
+.next
+.env
+.env.local
+dist
+coverage
+pnpm-lock.yaml
+*.log
+.prisma
+.vercel
+.DS_Store

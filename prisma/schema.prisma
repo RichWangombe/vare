@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ReputationSubjectType {
+  AGENT
+  PERSON
+  CONTENT
+  ORG
+}
+
+model ReputationSubject {
+  id          String               @id @default(cuid())
+  type        ReputationSubjectType
+  externalId  String?
+  displayName String
+  scores      ReputationScore[]
+  assets      KnowledgeAsset[]
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+}
+
+model ReputationScore {
+  id        String            @id @default(cuid())
+  subject   ReputationSubject @relation(fields: [subjectId], references: [id])
+  subjectId String
+
+  score     Float
+  label     String
+  signals   Json
+
+  createdAt DateTime          @default(now())
+}
+
+model KnowledgeAsset {
+  id         String            @id @default(cuid())
+  subject    ReputationSubject @relation(fields: [subjectId], references: [id])
+  subjectId  String
+
+  dkgAssetId String
+  assetUrl   String
+
+  createdAt  DateTime          @default(now())
+}
+
+model ApiKey {
+  id        String   @id @default(cuid())
+  name      String
+  token     String   @unique
+  createdAt DateTime @default(now())
+}
